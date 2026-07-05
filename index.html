@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مقارن تفاسير القرآن الكريم</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="تطبيق احترافي لمقارنة تفاسير القرآن الكريم (ابن كثير، الجلالين، السعدي، الميسر، البغوي، الوسيط)">
+    <meta name="keywords" content="قرآن, تفسير, مقارنة, ابن كثير, الجلالين, السعدي, الميسر, البغوي, الوسيط">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="theme-dark">
+    <!-- Background Patterns -->
+    <div class="bg-pattern"></div>
+    <div class="bg-gradient"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="glass-panel main-header">
+            <div class="logo">
+                <i class="fa-solid fa-book-quran gold-text"></i>
+                <h1>مقارن التفاسير</h1>
+            </div>
+            
+            <div class="controls">
+                <button id="theme-toggle" class="btn-icon" title="تبديل المظهر">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <div class="font-size-controls">
+                    <button id="font-decrease" class="btn-icon" title="تصغير الخط"><i class="fa-solid fa-font" style="font-size: 0.8em;"></i></button>
+                    <button id="font-increase" class="btn-icon" title="تكبير الخط"><i class="fa-solid fa-font"></i></button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation / Selection -->
+        <section class="glass-panel selection-panel">
+            <div class="selector-group">
+                <label>السورة</label>
+                <div class="searchable-dropdown" id="surah-dropdown">
+                    <div class="dropdown-header" id="surah-dropdown-header">
+                        <span id="selected-surah-text">جاري التحميل...</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="dropdown-list-container" id="surah-list-container">
+                        <div class="search-box">
+                            <i class="fa-solid fa-search"></i>
+                            <input type="text" id="surah-search" placeholder="ابحث عن سورة..." autocomplete="off">
+                        </div>
+                        <ul class="dropdown-list" id="surah-list">
+                            <!-- Items will be injected here -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="selector-group">
+                <label>الآية</label>
+                <div class="searchable-dropdown" id="ayah-dropdown">
+                    <div class="dropdown-header disabled" id="ayah-dropdown-header">
+                        <span id="selected-ayah-text">اختر الآية</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="dropdown-list-container" id="ayah-list-container">
+                        <div class="search-box">
+                            <i class="fa-solid fa-search"></i>
+                            <input type="number" id="ayah-search" placeholder="رقم الآية..." autocomplete="off" min="1">
+                        </div>
+                        <ul class="dropdown-list" id="ayah-list">
+                            <!-- Items will be injected here -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ayah-navigation">
+                <button id="prev-ayah" class="btn-nav" disabled><i class="fa-solid fa-chevron-right"></i> الآية السابقة</button>
+                <button id="next-ayah" class="btn-nav" disabled>الآية التالية <i class="fa-solid fa-chevron-left"></i></button>
+            </div>
+        </section>
+
+        <!-- Quran Text -->
+        <section class="glass-panel quran-panel">
+            <div class="quran-header">
+                <h2 id="current-surah-name">--</h2>
+                <span id="current-ayah-number" class="ayah-badge">--</span>
+            </div>
+            <div id="quran-text" class="quran-text">
+                يرجى اختيار السورة والآية لعرض النص القرآني والتفاسير.
+            </div>
+        </section>
+
+        <!-- Tafsir Selection -->
+        <section class="glass-panel tafsir-controls">
+            <h3>اختر التفاسير للمقارنة (حتى 4)</h3>
+            <div class="tafsir-checkboxes" id="tafsir-checkboxes">
+                <label class="tafsir-cb-label">
+                    <input type="checkbox" value="ibn-kathir" checked>
+                    <span class="cb-custom"></span>
+                    ابن كثير
+                </label>
+                <label class="tafsir-cb-label">
+                    <input type="checkbox" value="sa-di" checked>
+                    <span class="cb-custom"></span>
+                    السعدي
+                </label>
+                <label class="tafsir-cb-label">
+                    <input type="checkbox" value="jalalayn">
+                    <span class="cb-custom"></span>
+                    الجلالين
+                </label>
+                <label class="tafsir-cb-label">
+                    <input type="checkbox" value="muyassar">
+                    <span class="cb-custom"></span>
+                    الميسر
+                </label>
+                <label class="tafsir-cb-label">
+                    <input type="checkbox" value="baghawi">
+                    <span class="cb-custom"></span>
+                    البغوي
+                </label>
+                <label class="tafsir-cb-label">
+                    <input type="checkbox" value="wasit">
+                    <span class="cb-custom"></span>
+                    الوسيط
+                </label>
+            </div>
+        </section>
+
+        <!-- Tafsir Comparison Grid -->
+        <section id="tafsir-grid" class="tafsir-grid">
+            <!-- Tafsir cards will be injected here by JS -->
+        </section>
+        
+        <!-- Loading Overlay -->
+        <div id="loading-overlay" class="loading-overlay">
+            <div class="loader"></div>
+            <p>جاري التحميل...</p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/data-loader.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
